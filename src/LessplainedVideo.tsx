@@ -2,6 +2,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import theme from "../THEME.json";
+import { loadInter } from "./fonts";
 import { resolveSfx } from "./sfxCatalog";
 import type { EpisodeSpec } from "./types";
 import { BrandOverlay } from "./components/BrandOverlay";
@@ -11,6 +12,7 @@ import { MidrollSubscribePill } from "./components/MidrollSubscribePill";
 import { RenderSceneByLayout } from "./components/SceneLayouts";
 
 export const LessplainedVideo: React.FC<EpisodeSpec> = (episode) => {
+  loadInter();
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;

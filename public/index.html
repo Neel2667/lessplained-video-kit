@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LessPlained · Why Your Brain Deletes 40 Minutes Of Sight</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #101828 0%, #0a0f1a 55%, #060a12 100%);
+    color: #e5eefb;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100%;
+  }
+  header {
+    width: 100%; max-width: 980px;
+    padding: 22px 24px 10px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 12px #38BDF8; }
+  .brand span.sub { color: #93b4d8; font-weight: 500; font-size: 13px; }
+  .meta { font-size: 12.5px; color: #8fa8c7; font-variant-numeric: tabular-nums; }
+  .meta b { color: #cfe3ff; font-weight: 600; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 16px 28px; width: 100%; }
+  .stage {
+    position: relative;
+    height: min(82vh, 900px);
+    aspect-ratio: 9 / 16;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(148,197,255,.14), 0 0 60px rgba(56,189,248,.07);
+  }
+  video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hint {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    background: rgba(6,10,18,.72); border: 1px solid rgba(148,197,255,.25);
+    color: #cfe3ff; font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    backdrop-filter: blur(6px); pointer-events: none; transition: opacity .4s;
+  }
+  .hint.hide { opacity: 0; }
+  footer { padding: 0 24px 20px; font-size: 12px; color: #6f88a8; text-align: center; }
+  footer a { color: #8ec7ff; text-decoration: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> @Lessplained <span class="sub">· 60-second explainer</span></div>
+    <div class="meta"><b>1080×1920</b> · <b>60 fps</b> · <b>60.0 s</b> · ep09</div>
+  </header>
+  <main>
+    <div class="stage">
+      <video id="v" src="output.mp4" controls autoplay muted loop playsinline
+             poster=""></video>
+      <div class="hint" id="hint">Tap the video to unmute 🔊</div>
+    </div>
+  </main>
+  <footer>Why Your Brain Deletes 40 Minutes Of Sight — saccadic masking · rendered with Remotion + Kokoro</footer>
+  <script>
+    const v = document.getElementById('v');
+    const hint = document.getElementById('hint');
+    // Prefer the full-quality render; fall back to the half-res draft until it lands.
+    v.addEventListener('error', () => {
+      if (!v.src.endsWith('draft.mp4')) {
+        console.warn('output.mp4 not ready — loading draft');
+        v.src = 'draft.mp4';
+        v.play().catch(() => {});
+      }
+    }, true);
+    v.addEventListener('click', () => {
+      v.muted = !v.muted;
+      hint.textContent = v.muted ? 'Tap the video to unmute 🔊' : 'Muted — tap to mute';
+      hint.classList.remove('hide');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => hint.classList.add('hide'), 2200);
+    });
+    v.play().catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "id": "ep09",
+  "slug": "why-your-brain-deletes-40-minutes-of-sight",
+  "niche": "Human Body & Psychology",
+  "title": "Why Your Brain Deletes 40 Minutes Of Sight Every Day",
+  "voice": "am_michael",
+  "bgmFile": "human_mind.mp3",
+  "voiceoverAudio": null,
+  "durationSec": 60.0,
+  "commentQuestion": "When did you last catch yourself blinking?",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 5.5,
+      "layout": "hook_reveal",
+      "camera": "zoom_snap",
+      "icon": "eye",
+      "lottie": "zoomIn",
+      "sfxId": "impact-deep-firm",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#A855F7",
+      "kicker": "HUMAN BODY",
+      "headline": "Your Brain Deletes 40 Minutes Of Sight",
+      "bullets": ["Every blink, every eye jump — hidden from you"],
+      "voiceover": "You just blinked — and while your eye was shut, your brain hid the world from you."
+    },
+    {
+      "start": 5.5,
+      "end": 16.0,
+      "layout": "diagram_focus",
+      "camera": "push_in",
+      "icon": "brain",
+      "lottie": null,
+      "sfxId": "whoosh-fast-medium",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#38BDF8",
+      "kicker": "SACCADIC MASKING",
+      "headline": "Eyes Jump, Never Glide",
+      "bullets": [
+        "3–4 snap movements every second",
+        "During each jump the visual signal is cut"
+      ],
+      "voiceover": "Every time you look from one thing to another, your eyes snap in tiny jumps called saccades. During each jump, your brain literally switches off the visual signal so the smear never reaches your mind."
+    },
+    {
+      "start": 16.0,
+      "end": 26.5,
+      "layout": "stat_callout",
+      "camera": "orbit_tilt",
+      "icon": "clock",
+      "lottie": "clock",
+      "sfxId": "pop-large-in",
+      "accentColor": "#F59E0B",
+      "secondaryColor": "#EF4444",
+      "kicker": "DAILY DELETION",
+      "stat": "40 MIN",
+      "headline": "Vision Offline Every Day",
+      "bullets": ["~15,000 blinks daily — you never see one"],
+      "voiceover": "Add up every blink, every eye jump, and your vision is offline for roughly forty minutes every single day. Two whole weeks of blackness per year — and you never notice."
+    },
+    {
+      "start": 26.5,
+      "end": 38.5,
+      "layout": "split_compare",
+      "camera": "pan_drift",
+      "icon": "eye",
+      "lottie": "visibility",
+      "sfxId": "whoosh-fast-soft",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#A855F7",
+      "kicker": "WITHOUT THE MASK",
+      "headline": "Reality Would Smear",
+      "bullets": [
+        "A: Masked — one smooth movie",
+        "B: Raw feed — blurry, jumpy chaos"
+      ],
+      "voiceover": "Without saccadic masking, the world would lurch into a blurry streak every time your eyes moved. Instead, your brain stitches the gaps shut and serves you one smooth, continuous movie."
+    },
+    {
+      "start": 38.5,
+      "end": 50.0,
+      "layout": "payoff_burst",
+      "camera": "zoom_snap",
+      "icon": "zap",
+      "lottie": "zap",
+      "sfxId": "shimmer-long-soft",
+      "accentColor": "#10B981",
+      "secondaryColor": "#38BDF8",
+      "kicker": "THE PAYOFF",
+      "headline": "You See A Live Edit",
+      "bullets": [
+        "Perception is your brain's best guess",
+        "Refreshed four times every second"
+      ],
+      "voiceover": "That's the payoff: you're not seeing reality, you're seeing your brain's best guess, refreshed four times a second. Perception isn't a video feed — it's a live edit."
+    },
+    {
+      "start": 50.0,
+      "end": 60.0,
+      "layout": "loop_question",
+      "camera": "pull_back",
+      "icon": "message-circle",
+      "lottie": "infinity",
+      "sfxId": "notification-attention-clear",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#F59E0B",
+      "kicker": "COMMENT BELOW",
+      "headline": "Catch Your Own Blindness?",
+      "bullets": [
+        "Like & Subscribe @Lessplained",
+        "When did you last see yourself blink?"
+      ],
+      "voiceover": "So next time something vanishes when you look straight at it, that's your brain editing in real time. Which is exactly why you never see your own blink —"
+    }
+  ]
+}

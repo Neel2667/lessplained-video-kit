@@ -40,9 +40,9 @@ export const BrandOverlay: React.FC<BrandOverlayProps> = ({
       <div
         style={{
           position: "absolute",
-          inset: "-20%",
-          filter: "blur(110px)",
-          opacity: 0.62,
+          inset: "-14%",
+          filter: "blur(60px)",
+          opacity: 0.66,
           background: `radial-gradient(circle at 30% 28%, ${accentColor}55 0%, transparent 52%), radial-gradient(circle at 72% 68%, ${secondaryColor}55 0%, transparent 55%)`,
         }}
       />

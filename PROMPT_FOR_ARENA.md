@@ -7,6 +7,7 @@ You are working inside the `lessplained-video-kit` repository for @Lessplained (
 
 Before generating anything, read:
 - `IDENTITY.md` and `THEME.json` (modern vector style, NO 8-bit, safe zones, retention arc)
+- **`PREMIUM_COMPONENTS.md`** (the 71 premium Remocn components, their usage rules, and the 125 cinematic shot recipes in `references/shotcraft/` — use these for any scene that must look high-quality, never cheap)
 - `LIBRARY_INDEX.md` and `assets/catalog.json` (1,081 Remotion templates, 498 science/anatomy SVGs, 302 Lottie JSONs, 158 CC0 SFX, 8 CC0 BGM tracks)
 - `src/library/ali/SKILL.md` and `src/library/ali/registry.json` (how to compose any of the 1,000 Remotion scene templates)
 - `TOPICS.json`, `episodes/schema.json`, and `episodes/ep01.json`

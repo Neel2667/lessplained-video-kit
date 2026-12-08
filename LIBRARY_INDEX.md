@@ -2,6 +2,11 @@
 
 This kit combines multiple open-source libraries into one GitHub-ready repository so AI coding agents can generate studio-grade vertical explainers in bulk without inventing animations or sounds from scratch.
 
+## 0. Premium Layer (start here — see [PREMIUM_COMPONENTS.md](PREMIUM_COMPONENTS.md))
+- **`src/library/remocn/`** — **71 curated Remocn components** (MIT, frame-driven, deterministic, 30fps-timeline auto-adapts to 60fps) across 10 tiers: typography, word-synced captions, camera, transitions, WebGL shader backgrounds, stats, diagrams, effects + `Showcase.tsx` (renderable proof composition)
+- **`references/shotcraft/`** — **125 shot recipe cards** (exact easing/params/pitfalls per shot), **158 tuned demo TSX** + visual-system fixtures (`Look`/`Polish`/`Brand`), and the **aesthetic rulebook** (rhythm/texture/sound/copy judgment cases) — Apache-2.0
+- **Remotion 4.0.542** (upgraded — required by Remocn's `Interactive.create`)
+
 ## 1. Remotion Motion-Graphics Libraries (`1,081` Components)
 - **`src/library/ali/` (`100` families, `1,000` templates)** — from `ali-abassi/remotion-templates`
   - Includes `science-visuals.tsx`, `math-visuals.tsx`, `isometric-scenes.tsx`, `explainer-diagrams.tsx`, `timeline-history.tsx`, `kinetic-typography.tsx`, `chart-animations.tsx`, `data-viz.tsx`, `infographics.tsx`, `stats-counters.tsx`, `particle-systems.tsx`, `network-graphs.tsx`, `process-flows.tsx`, `map-journeys.tsx`, `abstract-geometry.tsx`, `transitions.tsx`, `social-reels.tsx`, `channel-intros.tsx`, `outro-endcards.tsx`, `logo-stings.tsx`, `lower-thirds.tsx`, `3d-device-stages.tsx`, and 78 more.
