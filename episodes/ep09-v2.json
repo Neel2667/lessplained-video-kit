@@ -10,50 +10,127 @@
     {
       "id": "hook",
       "start": 0,
-      "end": 8,
-      "onScreen": "Giant clock hands spinning backwards + '40 MINUTES' counter ripping down; camera punch-in on every beat",
+      "end": 9.2,
+      "layout": "hook_reveal",
+      "camera": "push_in",
+      "icon": "clock",
+      "accentColor": "#F59E0B",
+      "secondaryColor": "#F43F5E",
+      "sfxId": "impact-deep-firm",
+      "kicker": "Happening right now",
+      "headline": "Your brain deletes 40 minutes of sight every day",
+      "bullets": [
+        "40 minutes — gone before you notice",
+        "your own eyes are doing it"
+      ],
       "voiceover": "In the next sixty seconds, you'll know exactly why your brain deletes forty minutes of your sight every single day."
     },
     {
       "id": "broken_eyes",
-      "start": 8,
-      "end": 17,
-      "onScreen": "Eyeball jiggling in socket; raw vision feed flickering to black three times a second; camera drifts and tilts",
+      "start": 9.2,
+      "end": 22.75,
+      "layout": "diagram_focus",
+      "camera": "orbit_tilt",
+      "icon": "eye",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#A855F7",
+      "sfxId": "whoosh-fast-hard",
+      "kicker": "What's actually happening",
+      "headline": "Your eyes jiggle — and your brain blacks out the feed",
+      "bullets": [
+        "3–4 micro-jiggles every second",
+        "vision shuts off on every move"
+      ],
       "voiceover": "Your eyes are broken, and your brain is hiding the evidence. Right now they're jiggling in their sockets three or four times a second, and every single move, your vision shuts off."
     },
     {
       "id": "stitch",
-      "start": 17,
-      "end": 26,
-      "onScreen": "Black frame slams in, film strip stitches itself shut with glowing seams; whip camera",
+      "start": 22.75,
+      "end": 30.32,
+      "layout": "diagram_focus",
+      "camera": "pan_drift",
+      "icon": "layers",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#38BDF8",
+      "sfxId": "swish-medium",
+      "kicker": "The cover-up",
+      "headline": "No picture. Your brain stitches the gap shut",
+      "bullets": [
+        "every blink = a blackout",
+        "the seam is sealed before you notice"
+      ],
       "voiceover": "No picture. Black. Your brain stitches the gap shut so fast you never catch it."
     },
     {
       "id": "name",
-      "start": 26,
-      "end": 36,
-      "onScreen": "SACCADIC MASKING title slams in letter by letter; editor timeline cuts red blink regions out",
+      "start": 30.32,
+      "end": 37.72,
+      "layout": "timeline_step",
+      "camera": "zoom_snap",
+      "icon": "zap",
+      "accentColor": "#F43F5E",
+      "secondaryColor": "#F59E0B",
+      "sfxId": "impact-heavy-hard",
+      "kicker": "The mechanism",
+      "headline": "This is called saccadic masking",
+      "bullets": [
+        "blinks deleted before you're conscious",
+        "your brain cuts the red frames"
+      ],
       "voiceover": "It's called saccadic masking. Your brain deletes your blinks before you ever see them."
     },
     {
       "id": "forty",
-      "start": 36,
-      "end": 45,
-      "onScreen": "Rapid montage of blinks feeding a counter: 0:00 -> 40:00; camera orbits the counter",
+      "start": 37.72,
+      "end": 45.14,
+      "layout": "stat_callout",
+      "camera": "orbit_tilt",
+      "icon": "hourglass",
+      "accentColor": "#F59E0B",
+      "secondaryColor": "#38BDF8",
+      "sfxId": "whoosh-medium-medium",
+      "kicker": "Add it all up",
+      "stat": "40 MIN",
+      "headline": "of sight deleted. Every single day.",
+      "bullets": [
+        "every blink, every eye movement",
+        "you never miss a frame"
+      ],
       "voiceover": "Add up every blink, every eye movement. Forty minutes of sight, gone. Every day."
     },
     {
       "id": "guess",
-      "start": 45,
-      "end": 53,
-      "onScreen": "The world glitches into a wireframe prediction; timestamp lags behind reality; camera pulls back fast",
+      "start": 45.14,
+      "end": 53.31,
+      "layout": "split_compare",
+      "camera": "pull_back",
+      "icon": "cpu",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#10B981",
+      "sfxId": "riser-1s-strong",
+      "kicker": "Plot twist",
+      "headline": "What you see is a guess from a moment ago",
+      "bullets": [
+        "Reality: happening right now",
+        "Your view: a prediction"
+      ],
       "voiceover": "So the world you're watching right now? It's not a video. It's a guess your brain made a moment ago."
     },
     {
       "id": "loop",
-      "start": 53,
-      "end": 60,
-      "onScreen": "Screen blinks to black (viewer can't catch it), FOLLOW pill pops on the black; loop back to clock",
+      "start": 53.31,
+      "end": 60.0,
+      "layout": "loop_question",
+      "camera": "push_in",
+      "icon": "orbit",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#F59E0B",
+      "sfxId": "cinematic-drum-big",
+      "kicker": "One more thing",
+      "headline": "You'll never catch your own blink",
+      "bullets": [
+        "follow before your brain deletes this too"
+      ],
       "voiceover": "You'll never catch your own blink. Follow before your brain cuts this too."
     }
   ]
