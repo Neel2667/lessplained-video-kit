@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #fo-box { position: absolute; left: 50%; top: 560px; transform: translateX(-50%);
+      font-family: 'Space Mono', monospace; font-weight: 700; font-size: 200px; color: var(--amber);
+      text-shadow: 0 0 70px rgba(245,158,11,.45); letter-spacing: 4px; }
+    #fo-lab { position: absolute; left: 0; right: 0; top: 430px; text-align: center;
+      font: 900 46px Inter; letter-spacing: 10px; color: #94A3B8; }
+    #fo-tally { position: absolute; left: 150px; right: 150px; top: 900px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .fo-t { width: 48px; height: 48px; border-radius: 50% 50% 50% 6px; background: #F59E0B; opacity: 0; }
+    #fo-stamp { position: absolute; left: 50%; top: 1090px; z-index: 5; transform: translateX(-50%) rotate(-6deg);
+      font-family: 'Archivo Black', Inter, sans-serif; font-size: 110px; color: #FF5A6E;
+      border: 9px solid #FF5A6E; padding: 2px 34px; border-radius: 16px; letter-spacing: 5px; }
+    
+  </style>
+  <div id="root" data-composition-id="sc-forty" data-width="1080" data-height="1920">
+    <div id="sc-forty-cam">
+      <div id="sc-forty-punch">
+
+      <div id="fo-lab" class="clip" data-start="0" data-duration="7.42">
+        <div class="fx" id="fo-lab-fx" style="opacity:0">SIGHT BUDGET — TODAY</div>
+      </div>
+      <div id="fo-box" class="clip" data-start="0" data-duration="7.42">
+        <div class="fx" id="fo-box-fx" style="opacity:0">00:00</div>
+      </div>
+      <div id="fo-tally" class="clip" data-start="0" data-duration="7.42"><div class="fo-t" id="fot0"></div><div class="fo-t" id="fot1"></div><div class="fo-t" id="fot2"></div><div class="fo-t" id="fot3"></div><div class="fo-t" id="fot4"></div><div class="fo-t" id="fot5"></div><div class="fo-t" id="fot6"></div><div class="fo-t" id="fot7"></div><div class="fo-t" id="fot8"></div><div class="fo-t" id="fot9"></div><div class="fo-t" id="fot10"></div><div class="fo-t" id="fot11"></div><div class="fo-t" id="fot12"></div><div class="fo-t" id="fot13"></div><div class="fo-t" id="fot14"></div><div class="fo-t" id="fot15"></div><div class="fo-t" id="fot16"></div><div class="fo-t" id="fot17"></div><div class="fo-t" id="fot18"></div><div class="fo-t" id="fot19"></div><div class="fo-t" id="fot20"></div><div class="fo-t" id="fot21"></div><div class="fo-t" id="fot22"></div><div class="fo-t" id="fot23"></div></div>
+      <div id="fo-stamp" class="clip" data-start="4.083" data-duration="3.337">
+        <div class="fx" id="fo-stamp-fx" style="opacity:0">GONE.</div>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-forty-cam", {scale:1.16,x:12,y:-14,rotate:1.6}, {scale:1.03,x:-12,y:16,rotate:-1.4,duration:7.42,ease:"none"}, 0);
+    tl.fromTo("#fo-lab-fx", {opacity:0,y:-30}, {opacity:1,y:0,duration:0.25,ease:"power3.out",immediateRender:false},0.1);
+    tl.fromTo("#fo-box-fx", {opacity:0,scale:1.4}, {opacity:1,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false},0.2);
+    const c2={}; tl.fromTo(c2, {v:0}, {v:2400, duration:1.93, ease:"power2.out", onUpdate: () => { const s=Math.round(c2.v); document.getElementById("fo-box-fx").textContent = String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); } }, 0.55);
+    tl.fromTo("#fo-box-fx", {scale:1}, {scale:1.22,duration:0.16,ease:"power4.out",immediateRender:false},2.48);
+    tl.fromTo("#fo-box-fx", {scale:1.22}, {scale:1,duration:0.42,ease:"power2.inOut",immediateRender:false},2.64);
+    tl.fromTo("#fot0", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},0.5);
+    tl.fromTo("#fot1", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},0.76);
+    tl.fromTo("#fot2", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},1.02);
+    tl.fromTo("#fot3", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},1.28);
+    tl.fromTo("#fot4", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},1.54);
+    tl.fromTo("#fot5", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},1.8);
+    tl.fromTo("#fot6", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},2.06);
+    tl.fromTo("#fot7", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},2.32);
+    tl.fromTo("#fot8", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},2.58);
+    tl.fromTo("#fot9", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},2.84);
+    tl.fromTo("#fot10", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},3.1);
+    tl.fromTo("#fot11", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},3.36);
+    tl.fromTo("#fot12", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},3.62);
+    tl.fromTo("#fot13", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},3.88);
+    tl.fromTo("#fot14", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},4.14);
+    tl.fromTo("#fot15", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},4.4);
+    tl.fromTo("#fot16", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},4.66);
+    tl.fromTo("#fot17", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},4.92);
+    tl.fromTo("#fot18", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},5.18);
+    tl.fromTo("#fot19", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},5.44);
+    tl.fromTo("#fot20", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},5.7);
+    tl.fromTo("#fot21", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},5.96);
+    tl.fromTo("#fot22", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},6.22);
+    tl.fromTo("#fot23", {opacity:0,scale:0.3,rotate:-30}, {opacity:1,scale:1,rotate:0,duration:0.22,ease:"back.out(2.6)",immediateRender:false},6.48);
+    tl.fromTo("#fo-stamp-fx", {opacity:0,scale:2.6,rotate:-16}, {opacity:1,scale:1,rotate:-6,duration:0.22,ease:"power4.out",immediateRender:false},4.103);
+    tl.fromTo("#sc-forty-punch", {scale:1}, {scale:1.11,duration:0.15,ease:"power3.out",immediateRender:false},2.48);
+    tl.fromTo("#sc-forty-punch", {scale:1.11}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},2.63);
+    tl.fromTo("#sc-forty-punch", {scale:1}, {scale:1.07,duration:0.15,ease:"power3.out",immediateRender:false},3.983);
+    tl.fromTo("#sc-forty-punch", {scale:1.07}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},4.133);
+    tl.fromTo("#sc-forty-punch", {scale:1}, {scale:1.05,duration:0.15,ease:"power3.out",immediateRender:false},6.92);
+    tl.fromTo("#sc-forty-punch", {scale:1.05}, {scale:1,duration:0.35,ease:"power2.inOut",immediateRender:false},7.07);
+    window.__timelines["sc-forty"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,60 @@
+{
+  "id": "ep09-v2",
+  "slug": "why-your-brain-deletes-40-minutes-of-sight-v2",
+  "niche": "Human Body & Psychology",
+  "title": "Why Your Brain Deletes 40 Minutes Of Sight",
+  "voice": "am_michael",
+  "bgmFile": "human_mind.mp3",
+  "durationSec": 60.0,
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 8,
+      "onScreen": "Giant clock hands spinning backwards + '40 MINUTES' counter ripping down; camera punch-in on every beat",
+      "voiceover": "In the next sixty seconds, you'll know exactly why your brain deletes forty minutes of your sight every single day."
+    },
+    {
+      "id": "broken_eyes",
+      "start": 8,
+      "end": 17,
+      "onScreen": "Eyeball jiggling in socket; raw vision feed flickering to black three times a second; camera drifts and tilts",
+      "voiceover": "Your eyes are broken, and your brain is hiding the evidence. Right now they're jiggling in their sockets three or four times a second, and every single move, your vision shuts off."
+    },
+    {
+      "id": "stitch",
+      "start": 17,
+      "end": 26,
+      "onScreen": "Black frame slams in, film strip stitches itself shut with glowing seams; whip camera",
+      "voiceover": "No picture. Black. Your brain stitches the gap shut so fast you never catch it."
+    },
+    {
+      "id": "name",
+      "start": 26,
+      "end": 36,
+      "onScreen": "SACCADIC MASKING title slams in letter by letter; editor timeline cuts red blink regions out",
+      "voiceover": "It's called saccadic masking. Your brain deletes your blinks before you ever see them."
+    },
+    {
+      "id": "forty",
+      "start": 36,
+      "end": 45,
+      "onScreen": "Rapid montage of blinks feeding a counter: 0:00 -> 40:00; camera orbits the counter",
+      "voiceover": "Add up every blink, every eye movement. Forty minutes of sight, gone. Every day."
+    },
+    {
+      "id": "guess",
+      "start": 45,
+      "end": 53,
+      "onScreen": "The world glitches into a wireframe prediction; timestamp lags behind reality; camera pulls back fast",
+      "voiceover": "So the world you're watching right now? It's not a video. It's a guess your brain made a moment ago."
+    },
+    {
+      "id": "loop",
+      "start": 53,
+      "end": 60,
+      "onScreen": "Screen blinks to black (viewer can't catch it), FOLLOW pill pops on the black; loop back to clock",
+      "voiceover": "You'll never catch your own blink. Follow before your brain cuts this too."
+    }
+  ]
+}

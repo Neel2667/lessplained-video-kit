@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #gu-real { position: absolute; left: 150px; top: 400px; width: 780px; height: 560px; border-radius: 28px; overflow: hidden;
+      background: linear-gradient(165deg, #38BDF8 0%, #10B981 45%, #F59E0B 100%); border: 5px solid #F8FAFC; }
+    #gu-sun2 { position: absolute; right: 80px; top: 70px; width: 140px; height: 140px; border-radius: 50%; background: #FEF3C7; }
+    #gu-hill2 { position: absolute; left: -80px; bottom: -170px; width: 640px; height: 460px; border-radius: 50%; background: #065F46; }
+    #gu-wire { position: absolute; left: 150px; top: 400px; width: 780px; height: 560px; border-radius: 28px;
+      border: 4px dashed #A855F7; background: rgba(168,85,247,.07); }
+    #gu-wire .wl { position: absolute; border: 3px solid #C084FC; border-radius: 8px; }
+    #gu-hud { position: absolute; left: 150px; top: 1000px; width: 780px;
+      font: 700 40px 'Space Mono', monospace; color: #C084FC; letter-spacing: 2px; }
+    #gu-big { position: absolute; left: 0; right: 0; top: 1180px; text-align: center;
+      font-family: 'Archivo Black', Inter, sans-serif; font-size: 104px; color: var(--ink); }
+    #gu-big .strike { position: relative; color: #94A3B8; }
+    #gu-big .g { color: var(--violet); }
+    #gu-lag { position: absolute; left: 150px; top: 330px; font: 700 34px 'Space Mono', monospace; color: #F8FAFC;
+      background: rgba(7,11,20,.75); border: 3px solid #A855F7; padding: 6px 20px; border-radius: 10px; letter-spacing: 3px; }
+    
+  </style>
+  <div id="root" data-composition-id="sc-guess" data-width="1080" data-height="1920">
+    <div id="sc-guess-cam">
+      <div id="sc-guess-punch">
+
+      <div id="gu-real" class="clip" data-start="0" data-duration="8.166">
+        <div class="fx" id="gu-real-fx" style="position:absolute;inset:0">
+          <div id="gu-sun2"></div><div id="gu-hill2"></div>
+        </div>
+      </div>
+      <div id="gu-wire" class="clip" data-start="0" data-duration="8.166">
+        <div class="fx" id="gu-wire-fx" style="position:absolute;inset:0;opacity:0"><div class="wl" style="left:30px;top:40px;width:300px;height:180px"></div><div class="wl" style="left:400px;top:60px;width:320px;height:140px"></div><div class="wl" style="left:60px;top:280px;width:420px;height:220px"></div><div class="wl" style="left:520px;top:260px;width:200px;height:240px"></div><div class="wl" style="left:300px;top:460px;width:380px;height:70px"></div></div>
+      </div>
+      <div id="gu-lag" class="clip" data-start="0.6" data-duration="7.566"><div class="fx" id="gu-lag-fx" style="opacity:0">PREDICTION · LAG ~100 ms</div></div>
+      <div id="gu-hud" class="clip" data-start="0.8" data-duration="7.366">
+        <div class="fx" id="gu-hud-fx" style="opacity:0">// brain renders what it expects…</div>
+      </div>
+      <div id="gu-big" class="clip" data-start="2.876" data-duration="5.29">
+        <div class="fx" id="gu-big-fx" style="opacity:0">NOT A VIDEO.<br><span class="g">A GUESS.</span></div>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-guess-cam", {scale:1.04,x:-16,y:-12,rotate:-1.2}, {scale:1.14,x:18,y:14,rotate:1.4,duration:8.166,ease:"none"}, 0);
+    tl.fromTo("#gu-real-fx", {opacity:1,scale:1}, {opacity:0.12,scale:0.96,duration:1.1,ease:"power2.inOut",immediateRender:false},0.4);
+    tl.fromTo("#gu-wire-fx", {opacity:0,rotateX:40,scale:1.1}, {opacity:1,rotateX:0,scale:1,duration:1.2,ease:"power3.out",immediateRender:false},0.7);
+    tl.fromTo("#gu-lag-fx", {opacity:0,x:-60}, {opacity:1,x:0,duration:0.3,ease:"power3.out",immediateRender:false},0.6);
+    tl.fromTo("#gu-wire-fx", {rotate:-1.5}, {rotate:1.5, duration:8.166, ease:"sine.inOut"}, 0);
+    tl.fromTo("#sc-guess-punch", {scale:1}, {scale:1.12,duration:0.15,ease:"power3.out",immediateRender:false},3.711);
+    tl.fromTo("#sc-guess-punch", {scale:1.12}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},3.861);
+    tl.fromTo("#sc-guess-punch", {scale:1}, {scale:1.06,duration:0.15,ease:"power3.out",immediateRender:false},2.926);
+    tl.fromTo("#sc-guess-punch", {scale:1.06}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},3.076);
+    tl.fromTo("#sc-guess-punch", {scale:1}, {scale:1.05,duration:0.15,ease:"power3.out",immediateRender:false},7.666);
+    tl.fromTo("#sc-guess-punch", {scale:1.05}, {scale:1,duration:0.35,ease:"power2.inOut",immediateRender:false},7.816);
+    window.__timelines["sc-guess"] = tl;
+    tl.seek(0);
+  </script>
+</template>

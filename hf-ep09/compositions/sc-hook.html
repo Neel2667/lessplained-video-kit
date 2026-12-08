@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    .hero { position: absolute; left: 0; right: 0; top: 430px; text-align: center; }
+    #hk-h1 { font-family: 'Archivo Black', Inter, sans-serif; font-size: 116px; line-height: .95; letter-spacing: -2px; color: var(--ink); text-shadow: 0 0 60px rgba(56,189,248,.35); }
+    #hk-h1 .cy { color: var(--cyan); }
+    #hk-sub { margin-top: 26px; font-size: 52px; font-weight: 900; letter-spacing: 6px; color: var(--muted); text-transform: uppercase; }
+    #hk-clock { position: absolute; left: 50%; top: 350px; width: 760px; height: 760px; margin-left: -380px; opacity: .28; }
+    #hk-count { position: absolute; left: 50%; top: 840px; transform: translateX(-50%);
+      font-family: 'Space Mono', monospace; font-size: 96px; font-weight: 700; color: var(--amber);
+      background: rgba(7,11,20,.72); border: 3px solid rgba(245,158,11,.55); border-radius: 18px; padding: 10px 34px; }
+    #hk-stamp { position: absolute; left: 50%; top: 780px; transform: translate(-50%,0) rotate(-7deg);
+      font-family: 'Archivo Black', Inter, sans-serif; font-size: 84px; color: #FF5A6E; border: 8px solid #FF5A6E;
+      padding: 6px 30px; border-radius: 14px; letter-spacing: 4px; }
+    
+  </style>
+  <div id="root" data-composition-id="sc-hook" data-width="1080" data-height="1920">
+    <div id="sc-hook-cam">
+      <div id="sc-hook-punch">
+
+      <svg id="hk-clock" class="clip" data-start="0" data-duration="9.211" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#94A3B8" stroke-width="3"/>
+        <g stroke="#94A3B8" stroke-width="3">
+          <line x1="100" y1="10" x2="100" y2="26"/><line x1="100" y1="174" x2="100" y2="190"/>
+          <line x1="10" y1="100" x2="26" y2="100"/><line x1="174" y1="100" x2="190" y2="100"/>
+        </g>
+        <line id="hk-h1hand" x1="100" y1="100" x2="100" y2="34" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>
+        <line id="hk-mhand" x1="100" y1="100" x2="164" y2="100" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="8" fill="#38BDF8"/>
+      </svg>
+      <div id="hk-hero" class="hero clip" data-start="0" data-duration="9.211">
+        <div id="hk-h1"><span class="cy">40</span> MINUTES</div>
+        <div id="hk-sub" style="opacity:0">of sight — deleted daily</div>
+      </div>
+      <div id="hk-count" class="clip" data-layout-allow-overlap data-start="0" data-duration="9.211"><div class="fx" id="hk-count-fx">40:00</div></div>
+      <div id="hk-stamp" class="clip" data-start="4.224" data-duration="4.987"><div class="fx" id="hk-stamp-fx" style="opacity:0">DELETED</div></div>
+    
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-hook-cam", {scale:1.13,x:0,y:16,rotate:-1.4}, {scale:1.02,x:-14,y:-10,rotate:1.2,duration:9.211,ease:"none"}, 0);
+    tl.fromTo("#hk-h1hand", {rotate:0, transformOrigin:"100px 100px"}, {rotate:1080, duration:9.211, ease:"none"}, 0);
+    tl.fromTo("#hk-mhand", {rotate:0, transformOrigin:"100px 100px"}, {rotate:180, duration:9.211, ease:"none"}, 0);
+    tl.fromTo("#hk-hero-fx", {opacity:0,filter:"blur(10px)"}, {opacity:1,filter:"blur(0px)",duration:0.3,ease:"power3.out",immediateRender:false},0);
+    tl.fromTo("#hk-sub-fx", {opacity:0,y:40}, {opacity:1,y:0,duration:0.25,ease:"power3.out",immediateRender:false},5.404);
+    tl.fromTo("#hk-count", {opacity:0, scale:1.3}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 0.15);
+    const c1={}; tl.fromTo(c1, {v:2400}, {v:0, duration:3.574, ease:"power2.in", onUpdate: () => { const s=Math.max(0,Math.round(c1.v)); document.getElementById("hk-count-fx").textContent = String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); } }, 0.55);
+    tl.fromTo("#hk-count-fx", {scale:1}, {scale:1.18,duration:0.18,ease:"power4.out",immediateRender:false},4.124);
+    tl.fromTo("#hk-count-fx", {scale:1.18}, {scale:1,duration:0.4,ease:"power2.inOut",immediateRender:false},4.304);
+    tl.fromTo("#hk-stamp-fx", {opacity:0,scale:2.4,rotate:-14}, {opacity:1,scale:1,rotate:-7,duration:0.22,ease:"power4.out",immediateRender:false},4.224);
+    tl.fromTo("#sc-hook-punch", {scale:1}, {scale:1.08,duration:0.15,ease:"power3.out",immediateRender:false},0.64);
+    tl.fromTo("#sc-hook-punch", {scale:1.08}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},0.79);
+    tl.fromTo("#sc-hook-punch", {scale:1}, {scale:1.1,duration:0.15,ease:"power3.out",immediateRender:false},4.124);
+    tl.fromTo("#sc-hook-punch", {scale:1.1}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},4.274);
+    tl.fromTo("#sc-hook-punch", {scale:1}, {scale:1.06,duration:0.15,ease:"power3.out",immediateRender:false},8.711);
+    tl.fromTo("#sc-hook-punch", {scale:1.06}, {scale:1,duration:0.35,ease:"power2.inOut",immediateRender:false},8.861);
+    window.__timelines["sc-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

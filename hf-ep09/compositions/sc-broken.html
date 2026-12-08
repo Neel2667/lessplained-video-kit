@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #be-eye { position: absolute; left: 50%; top: 420px; width: 640px; height: 640px; margin-left: -320px; }
+    #be-stamp { position: absolute; left: 50%; top: 790px; transform: translateX(-50%) rotate(-5deg);
+      font-family: 'Archivo Black', Inter, sans-serif; font-size: 76px; color: #FF5A6E; border: 7px solid #FF5A6E;
+      padding: 4px 26px; border-radius: 12px; letter-spacing: 3px; }
+    #be-feed { position: absolute; left: 150px; top: 380px; width: 780px; height: 900px;
+      background: #0B1220; border: 4px solid #334155; border-radius: 26px; overflow: hidden; }
+    #be-feed .bar { position: absolute; left: 0; top: 0; width: 100%; height: 64px; background: #111A2E;
+      display: flex; align-items: center; padding: 0 24px; gap: 14px; font: 700 30px Inter; color: #94A3B8; letter-spacing: 4px; }
+    #be-dot { width: 20px; height: 20px; border-radius: 50%; background: #FF5A6E; }
+    #be-scene { position: absolute; left: 0; top: 64px; width: 100%; bottom: 0;
+      background: linear-gradient(160deg, #123 0%, #1b4 30%, #2674d8 65%, #7c3aed 100%); }
+    #be-sun { position: absolute; right: 90px; top: 90px; width: 130px; height: 130px; border-radius: 50%; background: #FDE68A; }
+    #be-hill { position: absolute; left: -60px; bottom: -140px; width: 620px; height: 420px; border-radius: 50%; background: #065F46; }
+    #be-black { position: absolute; left: 0; top: 64px; width: 100%; bottom: 0; background: #000; opacity: 0; }
+    #be-meter { position: absolute; right: 30px; top: 100px; width: 46px; bottom: 40px; display: flex; flex-direction: column-reverse; gap: 10px; }
+    .be-mb { width: 100%; height: 34px; background: #38BDF8; border-radius: 6px; opacity: .25; }
+    #be-sac { position: absolute; left: 30px; bottom: 36px; font: 900 44px Inter; color: #F8FAFC; letter-spacing: 2px; }
+    
+  </style>
+  <div id="root" data-composition-id="sc-broken" data-width="1080" data-height="1920">
+    <div id="sc-broken-cam">
+      <div id="sc-broken-punch">
+
+      <div id="be-eye" class="clip" data-start="0" data-duration="4.044">
+        <div class="fx" id="be-eye-fx" style="position:absolute;inset:0">
+          <svg viewBox="0 0 400 400" style="width:100%;height:100%">
+            <ellipse cx="200" cy="200" rx="190" ry="130" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="6"/>
+            <g id="be-ball">
+              <circle cx="200" cy="200" r="86" fill="#38BDF8"/>
+              <circle cx="200" cy="200" r="52" fill="#0F172A"/>
+              <circle cx="226" cy="174" r="16" fill="#F8FAFC"/>
+            </g>
+            <path d="M40 300 Q200 380 360 300" fill="none" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div id="be-stamp" class="clip" data-layout-allow-overlap data-start="0.794" data-duration="3.42"><div class="fx" id="be-stamp-fx" style="opacity:0">BROKEN</div></div>
+      <div id="be-feed" class="clip" data-start="3.744" data-duration="9.799">
+        <div class="fx" id="be-feed-fx" style="position:absolute;inset:0">
+          <div class="bar"><span id="be-dot"></span> LIVE FEED <span style="margin-left:auto" id="be-sacn">SACCADE 28</span></div>
+          <div id="be-scene"><div id="be-sun"></div><div id="be-hill"></div></div>
+          <div id="be-black"></div>
+          <div id="be-meter">
+            <div class="be-mb" id="bmb0"></div><div class="be-mb" id="bmb1"></div><div class="be-mb" id="bmb2"></div>
+            <div class="be-mb" id="bmb3"></div><div class="be-mb" id="bmb4"></div><div class="be-mb" id="bmb5"></div>
+          </div>
+          <div id="be-sac">VISION: OFF</div>
+        </div>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-broken-cam", {scale:1.12,x:18,y:-12,rotate:1.2}, {scale:1.02,x:-16,y:14,rotate:-1.0,duration:13.543,ease:"none"}, 0);
+    tl.fromTo("#be-eye-fx", {x:0}, {x:16, duration:0.09, ease:"power1.inOut", yoyo:true, repeat:44}, 0);
+    tl.fromTo("#be-ball", {x:-40}, {x:44, duration:0.55, ease:"power2.inOut", yoyo:true, repeat:7}, 0.2);
+    tl.fromTo("#be-eye-fx", {rotate:-2}, {rotate:2, duration:0.7, ease:"sine.inOut", yoyo:true, repeat:5, immediateRender:false}, 0.01);
+    tl.fromTo("#be-stamp-fx", {opacity:0,scale:2.2,rotate:-12}, {opacity:1,scale:1,rotate:-5,duration:0.2,ease:"power4.out",immediateRender:false},0.824);
+    tl.fromTo("#be-feed-fx", {opacity:0,x:480,filter:"blur(12px)"}, {opacity:1,x:0,filter:"blur(0px)",duration:0.32,ease:"power4.out",immediateRender:false},3.744);
+    tl.set("#be-black", {opacity:1}, 4.194);
+    tl.set("#be-black", {opacity:1}, 4.534);
+    tl.set("#be-black", {opacity:0}, 4.604);
+    tl.to("#bmb0", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 4.534);
+    tl.to("#bmb0", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 4.604);
+    tl.set("#be-black", {opacity:1}, 4.834);
+    tl.set("#be-black", {opacity:0}, 4.904);
+    tl.to("#bmb1", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 4.834);
+    tl.to("#bmb1", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 4.904);
+    tl.set("#be-black", {opacity:1}, 5.134);
+    tl.set("#be-black", {opacity:0}, 5.204);
+    tl.to("#bmb2", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 5.134);
+    tl.to("#bmb2", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 5.204);
+    tl.set("#be-black", {opacity:1}, 5.474);
+    tl.set("#be-black", {opacity:0}, 5.544);
+    tl.to("#bmb3", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 5.474);
+    tl.to("#bmb3", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 5.544);
+    tl.set("#be-black", {opacity:1}, 5.774);
+    tl.set("#be-black", {opacity:0}, 5.844);
+    tl.to("#bmb4", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 5.774);
+    tl.to("#bmb4", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 5.844);
+    tl.set("#be-black", {opacity:1}, 6.074);
+    tl.set("#be-black", {opacity:0}, 6.144);
+    tl.to("#bmb5", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 6.074);
+    tl.to("#bmb5", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 6.144);
+    tl.set("#be-black", {opacity:1}, 6.414);
+    tl.set("#be-black", {opacity:0}, 6.484);
+    tl.to("#bmb0", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 6.414);
+    tl.to("#bmb0", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 6.484);
+    tl.set("#be-black", {opacity:1}, 6.714);
+    tl.set("#be-black", {opacity:0}, 6.784);
+    tl.to("#bmb1", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 6.714);
+    tl.to("#bmb1", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 6.784);
+    tl.set("#be-black", {opacity:1}, 7.014);
+    tl.set("#be-black", {opacity:0}, 7.084);
+    tl.to("#bmb2", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 7.014);
+    tl.to("#bmb2", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 7.084);
+    tl.set("#be-black", {opacity:1}, 7.354);
+    tl.set("#be-black", {opacity:0}, 7.424);
+    tl.to("#bmb3", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 7.354);
+    tl.to("#bmb3", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 7.424);
+    tl.set("#be-black", {opacity:1}, 7.654);
+    tl.set("#be-black", {opacity:0}, 7.724);
+    tl.to("#bmb4", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 7.654);
+    tl.to("#bmb4", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 7.724);
+    tl.set("#be-black", {opacity:1}, 7.954);
+    tl.set("#be-black", {opacity:0}, 8.024);
+    tl.to("#bmb5", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 7.954);
+    tl.to("#bmb5", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 8.024);
+    tl.set("#be-black", {opacity:1}, 8.294);
+    tl.set("#be-black", {opacity:0}, 8.364);
+    tl.to("#bmb0", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 8.294);
+    tl.to("#bmb0", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 8.364);
+    tl.set("#be-black", {opacity:1}, 8.594);
+    tl.set("#be-black", {opacity:0}, 8.664);
+    tl.to("#bmb1", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 8.594);
+    tl.to("#bmb1", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 8.664);
+    tl.set("#be-black", {opacity:1}, 8.894);
+    tl.set("#be-black", {opacity:0}, 8.964);
+    tl.to("#bmb2", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 8.894);
+    tl.to("#bmb2", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 8.964);
+    tl.set("#be-black", {opacity:1}, 9.234);
+    tl.set("#be-black", {opacity:0}, 9.304);
+    tl.to("#bmb3", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 9.234);
+    tl.to("#bmb3", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 9.304);
+    tl.set("#be-black", {opacity:1}, 9.534);
+    tl.set("#be-black", {opacity:0}, 9.604);
+    tl.to("#bmb4", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 9.534);
+    tl.to("#bmb4", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 9.604);
+    tl.set("#be-black", {opacity:1}, 9.834);
+    tl.set("#be-black", {opacity:0}, 9.904);
+    tl.to("#bmb5", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 9.834);
+    tl.to("#bmb5", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 9.904);
+    tl.set("#be-black", {opacity:1}, 10.174);
+    tl.set("#be-black", {opacity:0}, 10.244);
+    tl.to("#bmb0", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 10.174);
+    tl.to("#bmb0", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 10.244);
+    tl.set("#be-black", {opacity:1}, 10.474);
+    tl.set("#be-black", {opacity:0}, 10.544);
+    tl.to("#bmb1", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 10.474);
+    tl.to("#bmb1", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 10.544);
+    tl.set("#be-black", {opacity:1}, 10.774);
+    tl.set("#be-black", {opacity:0}, 10.844);
+    tl.to("#bmb2", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 10.774);
+    tl.to("#bmb2", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 10.844);
+    tl.set("#be-black", {opacity:1}, 11.114);
+    tl.set("#be-black", {opacity:0}, 11.184);
+    tl.to("#bmb3", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 11.114);
+    tl.to("#bmb3", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 11.184);
+    tl.set("#be-black", {opacity:1}, 11.414);
+    tl.set("#be-black", {opacity:0}, 11.484);
+    tl.to("#bmb4", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 11.414);
+    tl.to("#bmb4", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 11.484);
+    tl.set("#be-black", {opacity:1}, 11.714);
+    tl.set("#be-black", {opacity:0}, 11.784);
+    tl.to("#bmb5", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 11.714);
+    tl.to("#bmb5", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 11.784);
+    tl.set("#be-black", {opacity:1}, 12.054);
+    tl.set("#be-black", {opacity:0}, 12.124);
+    tl.to("#bmb0", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 12.054);
+    tl.to("#bmb0", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 12.124);
+    tl.set("#be-black", {opacity:1}, 12.354);
+    tl.set("#be-black", {opacity:0}, 12.424);
+    tl.to("#bmb1", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 12.354);
+    tl.to("#bmb1", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 12.424);
+    tl.set("#be-black", {opacity:1}, 12.654);
+    tl.set("#be-black", {opacity:0}, 12.724);
+    tl.to("#bmb2", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 12.654);
+    tl.to("#bmb2", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 12.724);
+    tl.set("#be-black", {opacity:1}, 12.994);
+    tl.set("#be-black", {opacity:0}, 13.064);
+    tl.to("#bmb3", {opacity:1, scaleY:1.6, duration:0.05, ease:"power2.out"}, 12.994);
+    tl.to("#bmb3", {opacity:.25, scaleY:1, duration:0.2, ease:"power2.out"}, 13.064);
+    tl.fromTo("#sc-broken-punch", {scale:1}, {scale:1.09,duration:0.15,ease:"power3.out",immediateRender:false},0.824);
+    tl.fromTo("#sc-broken-punch", {scale:1.09}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},0.974);
+    tl.fromTo("#sc-broken-punch", {scale:1}, {scale:1.1,duration:0.15,ease:"power3.out",immediateRender:false},3.744);
+    tl.fromTo("#sc-broken-punch", {scale:1.1}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},3.894);
+    tl.fromTo("#sc-broken-punch", {scale:1}, {scale:1.05,duration:0.15,ease:"power3.out",immediateRender:false},4.867);
+    tl.fromTo("#sc-broken-punch", {scale:1.05}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},5.017);
+    tl.fromTo("#sc-broken-punch", {scale:1}, {scale:1.06,duration:0.15,ease:"power3.out",immediateRender:false},12.943);
+    tl.fromTo("#sc-broken-punch", {scale:1.06}, {scale:1,duration:0.4,ease:"power2.inOut",immediateRender:false},13.093);
+    window.__timelines["sc-broken"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #lp-line { position: absolute; left: 90px; right: 90px; top: 480px; text-align: center;
+      font-family: 'Archivo Black', Inter, sans-serif; font-size: 96px; line-height: 1.08; color: var(--ink); }
+    #lp-line .cy { color: var(--cyan); }
+    #lp-lid-t { position: absolute; left: -5%; top: -60%; width: 110%; height: 60%; background: #04070F;
+      border-radius: 0 0 55% 55%; transform: translateY(0); }
+    #lp-lid-b { position: absolute; left: -5%; bottom: -60%; width: 110%; height: 60%; background: #04070F;
+      border-radius: 55% 55% 0 0; transform: translateY(0); }
+    #lp-pill { position: absolute; left: 50%; top: 860px; transform: translateX(-50%);
+      white-space: nowrap; display: flex; align-items: center; gap: 18px; background: #F8FAFC; color: #0F172A;
+      font: 900 52px Inter; padding: 18px 44px; border-radius: 999px; box-shadow: 0 0 60px rgba(56,189,248,.5); }
+    #lp-pill .dot2 { width: 26px; height: 26px; border-radius: 50%; background: #38BDF8; }
+    #lp-handle { position: absolute; left: 0; right: 0; top: 1010px; text-align: center;
+      font: 700 40px Inter; color: #94A3B8; letter-spacing: 6px; }
+    #lp-clock { position: absolute; left: 50%; top: 420px; width: 560px; height: 560px; margin-left: -280px; }
+    
+  </style>
+  <div id="root" data-composition-id="sc-loop" data-width="1080" data-height="1920">
+    <div id="sc-loop-cam">
+      <div id="sc-loop-punch">
+
+      <div id="lp-clock" class="clip" data-start="4.494" data-duration="2.2">
+        <div class="fx" id="lp-clock-fx" style="opacity:0">
+          <svg id="lp-clock-svg" viewBox="0 0 200 200" style="width:100%;height:100%">
+            <circle cx="100" cy="100" r="94" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="18 12"/>
+            <line x1="100" y1="100" x2="100" y2="34" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="156" y2="128" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div id="lp-line" class="clip" data-start="0" data-duration="2.899">
+        <div class="fx" id="lp-line-fx" style="opacity:0">YOU'LL <span class="cy">NEVER</span> CATCH<br>YOUR OWN BLINK.</div>
+      </div>
+      <div id="lp-lids" class="clip" data-start="1.599" data-duration="5.095" style="position:absolute;inset:0;overflow:hidden">
+        <div id="lp-lid-t"></div><div id="lp-lid-b"></div>
+      </div>
+      <div id="lp-pill" class="clip" data-start="1.966" data-duration="4.728">
+        <div class="fx" id="lp-pill-fx" style="opacity:0;display:flex;align-items:center;gap:18px">
+          <span class="dot2"></span> FOLLOW @Lessplained
+        </div>
+      </div>
+      <div id="lp-handle" class="clip" data-start="2.166" data-duration="4.528">
+        <div class="fx" id="lp-handle-fx" style="opacity:0">more lies your senses tell →</div>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sc-loop-cam", {scale:1.1,x:14,y:12,rotate:-1.0}, {scale:1.0,x:-10,y:-8,rotate:0.8,duration:6.694,ease:"none"}, 0);
+    tl.fromTo("#lp-line-fx", {opacity:0,y:60,filter:"blur(8px)"}, {opacity:1,y:0,filter:"blur(0px)",duration:0.28,ease:"power4.out",immediateRender:false},0.1);
+    tl.fromTo("#lp-line-fx", {scale:1}, {scale:1.08,duration:0.16,ease:"power4.out",immediateRender:false},0.417);
+    tl.fromTo("#lp-line-fx", {scale:1.08}, {scale:1,duration:0.34,ease:"power2.inOut",immediateRender:false},0.577);
+    tl.fromTo("#lp-lid-t", {yPercent:0}, {yPercent:166, duration:0.13, ease:"power3.in", immediateRender:false},1.599);
+    tl.fromTo("#lp-lid-b", {yPercent:0}, {yPercent:-166, duration:0.13, ease:"power3.in", immediateRender:false},1.599);
+    tl.fromTo("#lp-lid-t", {yPercent:166}, {yPercent:0, duration:0.18, ease:"power3.out", immediateRender:false},1.939);
+    tl.fromTo("#lp-lid-b", {yPercent:-166}, {yPercent:0, duration:0.18, ease:"power3.out", immediateRender:false},1.939);
+    tl.fromTo("#lp-pill-fx", {opacity:0,scale:0.4}, {opacity:1,scale:1,duration:0.3,ease:"back.out(2.4)",immediateRender:false},2.016);
+    tl.fromTo("#lp-handle-fx", {opacity:0,y:30}, {opacity:1,y:0,duration:0.3,ease:"power3.out",immediateRender:false},2.216);
+    tl.fromTo("#lp-clock-fx", {opacity:0,scale:0.85,rotate:-20}, {opacity:0.4,scale:1,rotate:0,duration:0.8,ease:"power2.out",immediateRender:false},4.694);
+    tl.fromTo("#lp-clock-svg", {rotate:0}, {rotate:360, duration:2.2, ease:"none"}, 4.494);
+    tl.fromTo("#sc-loop-punch", {scale:1}, {scale:1.12,duration:0.15,ease:"power3.out",immediateRender:false},1.599);
+    tl.fromTo("#sc-loop-punch", {scale:1.12}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},1.749);
+    tl.fromTo("#sc-loop-punch", {scale:1}, {scale:1.07,duration:0.15,ease:"power3.out",immediateRender:false},2.016);
+    tl.fromTo("#sc-loop-punch", {scale:1.07}, {scale:1,duration:0.45,ease:"power2.inOut",immediateRender:false},2.166);
+    window.__timelines["sc-loop"] = tl;
+    tl.seek(0);
+  </script>
+</template>

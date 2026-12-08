@@ -36,6 +36,16 @@
     box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(148,197,255,.14), 0 0 60px rgba(56,189,248,.07);
   }
   video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chip {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(6,10,18,.85); border: 1px solid rgba(148,197,255,.3);
+    color: #cfe3ff; font-size: 13px; padding: 7px 14px; border-radius: 999px;
+    backdrop-filter: blur(6px); z-index: 5; max-width: 92%; text-align: center;
+    font-variant-numeric: tabular-nums; transition: opacity .4s, border-color .3s;
+  }
+  .chip.ok { border-color: rgba(16,185,129,.6); color: #a7f3d0; }
+  .chip.err { border-color: rgba(239,68,68,.7); color: #fecaca; }
+  .chip.hide { opacity: 0; pointer-events: none; }
   .hint {
     position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
     background: rgba(6,10,18,.72); border: 1px solid rgba(148,197,255,.25);
@@ -43,8 +53,7 @@
     backdrop-filter: blur(6px); pointer-events: none; transition: opacity .4s;
   }
   .hint.hide { opacity: 0; }
-  footer { padding: 0 24px 20px; font-size: 12px; color: #6f88a8; text-align: center; }
-  footer a { color: #8ec7ff; text-decoration: none; }
+  footer { padding: 0 24px 20px; font-size: 12px; color: #6f88a8; text-align: center; max-width: 900px; }
 </style>
 </head>
 <body>
@@ -54,31 +63,71 @@
   </header>
   <main>
     <div class="stage">
-      <video id="v" src="output.mp4" controls autoplay muted loop playsinline
-             poster=""></video>
+      <div class="chip" id="chip">⏳ contacting player…</div>
+      <video id="v" controls autoplay muted loop playsinline></video>
       <div class="hint" id="hint">Tap the video to unmute 🔊</div>
     </div>
   </main>
   <footer>Why Your Brain Deletes 40 Minutes Of Sight — saccadic masking · rendered with Remotion + Kokoro</footer>
   <script>
     const v = document.getElementById('v');
+    const chip = document.getElementById('chip');
     const hint = document.getElementById('hint');
-    // Prefer the full-quality render; fall back to the half-res draft until it lands.
-    v.addEventListener('error', () => {
-      if (!v.src.endsWith('draft.mp4')) {
-        console.warn('output.mp4 not ready — loading draft');
-        v.src = 'draft.mp4';
-        v.play().catch(() => {});
+    const V = Date.now(); // cache-buster: defeat any cached 404 from before the file existed
+    const SOURCES = [`output.mp4?v=${V}`, `preview.mp4?v=${V}`];
+    let srcIdx = 0;
+
+    function report(text, cls) {
+      console.log('[player]', text);
+      if (text) {
+        chip.textContent = text;
+        chip.className = 'chip' + (cls ? ' ' + cls : '');
+        if (cls === 'ok') setTimeout(() => chip.classList.add('hide'), 2500);
       }
-    }, true);
+      try { fetch('/log', { method: 'POST', body: `${location.host} | ${text}` }).catch(() => {}); } catch {}
+    }
+
+    // Probe: proves whether the proxy forwards video requests at all (tiny range GET).
+    (async () => {
+      report('⏳ probing video route…');
+      try {
+        const r = await fetch(SOURCES[0], { headers: { Range: 'bytes=0-1' }, cache: 'no-store' });
+        const cr = r.headers.get('content-range') || r.headers.get('content-length');
+        report(`probe output.mp4 → HTTP ${r.status} ${cr || ''}`, r.ok || r.status === 206 ? 'ok' : 'err');
+      } catch (e) {
+        report('probe THROWN: ' + e, 'err');
+      }
+      load(0);
+    })();
+
+    function load(i) {
+      srcIdx = i;
+      report(`⏳ loading ${SOURCES[i].split('?')[0]} …`);
+      v.src = SOURCES[i];
+      v.play().catch(() => {});
+    }
+
+    v.addEventListener('loadeddata', () => {
+      report(`✓ playing ${SOURCES[srcIdx].split('?')[0]} (${v.videoWidth}×${v.videoHeight})`, 'ok');
+    });
+    v.addEventListener('error', () => {
+      const code = v.error ? v.error.code : '?';
+      const msg = v.error ? v.error.message || '' : '';
+      report(`✗ video error code=${code} ${msg}`, 'err');
+      if (srcIdx + 1 < SOURCES.length) load(srcIdx + 1);
+      else report(`✗ all sources failed (last error ${code})`, 'err');
+    });
+    setTimeout(() => {
+      if (v.readyState < 2) report('⏳ still buffering…', '');
+    }, 8000);
+
     v.addEventListener('click', () => {
       v.muted = !v.muted;
-      hint.textContent = v.muted ? 'Tap the video to unmute 🔊' : 'Muted — tap to mute';
+      hint.textContent = v.muted ? 'Tap the video to unmute 🔊' : 'Unmuted — tap to mute';
       hint.classList.remove('hide');
       clearTimeout(window.__t);
       window.__t = setTimeout(() => hint.classList.add('hide'), 2200);
     });
-    v.play().catch(() => {});
   </script>
 </body>
 </html>
