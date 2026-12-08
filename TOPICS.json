@@ -1,0 +1,65 @@
+{
+  "description": "Topic bank for @Lessplained across 4 core niches. Mark used=true once generated so AI never repeats a topic.",
+  "topics": [
+    {
+      "id": "ep01",
+      "niche": "Hidden Engineering",
+      "topic": "Why Giant Bridges Are Intentionally Cut Into Pieces (Expansion Joints)",
+      "used": true
+    },
+    {
+      "id": "ep02",
+      "niche": "Everyday Science & Physics",
+      "topic": "Why Boiling Water Makes Different Sounds As It Heats Up",
+      "used": false
+    },
+    {
+      "id": "ep03",
+      "niche": "Everyday Science & Physics",
+      "topic": "Why Wet Sand Turns Brighter When You Step On It (Dilatancy)",
+      "used": false
+    },
+    {
+      "id": "ep04",
+      "niche": "Everyday Science & Physics",
+      "topic": "Why Mirrors Swap Left and Right But Never Up and Down",
+      "used": false
+    },
+    {
+      "id": "ep05",
+      "niche": "Hidden Engineering",
+      "topic": "Why Train Wheels Are Cones Instead of Flat Cylinders",
+      "used": false
+    },
+    {
+      "id": "ep06",
+      "niche": "Weird Tech & History",
+      "topic": "How Ancient Romans Made Self-Healing Concrete Stronger Than Ours",
+      "used": false
+    },
+    {
+      "id": "ep07",
+      "niche": "Weird Tech & History",
+      "topic": "Why Early Space Pens Didn't Actually Cost NASA Millions (The Fisher Myth)",
+      "used": false
+    },
+    {
+      "id": "ep08",
+      "niche": "Weird Tech & History",
+      "topic": "How Cold War Submarine Cables Survived Deep-Sea Shark Attacks",
+      "used": false
+    },
+    {
+      "id": "ep09",
+      "niche": "Human Body & Psychology",
+      "topic": "Why Your Brain Deletes 40 Minutes of Sight Every Single Day (Saccadic Masking)",
+      "used": false
+    },
+    {
+      "id": "ep10",
+      "niche": "Human Body & Psychology",
+      "topic": "Why Hearing Your Own Recorded Voice Feels So Weird",
+      "used": false
+    }
+  ]
+}

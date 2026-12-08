@@ -1,0 +1,8 @@
+node_modules/
+build/
+public/*.mp4
+!public/.gitkeep
+assets/voiceovers/
+.DS_Store
+out/
+dist/

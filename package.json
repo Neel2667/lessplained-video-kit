@@ -1,0 +1,27 @@
+{
+  "name": "lessplained-video-kit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Reusable Remotion + Kokoro + CC0 SFX/BGM/Lottie cloud video kit for @Lessplained (1080x1920 @ 60fps).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "render:ep01": "remotion render LessplainedEpisode public/ep01.mp4 --props=episodes/ep01.json",
+    "render:all": "python3 scripts/cloud_batch_render.py --all"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "@remotion/lottie": "4.0.534",
+    "@remotion/media": "4.0.534",
+    "@remotion/transitions": "4.0.534",
+    "lucide-react": "^0.511.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.534"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

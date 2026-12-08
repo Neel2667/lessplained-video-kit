@@ -1,0 +1,116 @@
+{
+  "id": "ep01",
+  "slug": "why-bridges-have-steel-gaps",
+  "niche": "Hidden Engineering",
+  "title": "Why Giant Bridges Are Intentionally Cut Apart",
+  "voice": "am_michael",
+  "bgmFile": "hidden_tech.mp3",
+  "voiceoverAudio": null,
+  "durationSec": 60.0,
+  "commentQuestion": "Have you ever spotted those steel teeth while crossing a bridge?",
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 5.5,
+      "layout": "hook_reveal",
+      "camera": "zoom_snap",
+      "icon": "layers",
+      "lottie": "alertCircle",
+      "sfxId": "impact-deep-firm",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#A855F7",
+      "kicker": "HIDDEN ENGINEERING",
+      "headline": "Why Bridges Are Cut Into Pieces",
+      "bullets": ["Open gaps right across the road"],
+      "voiceover": "That loud thump under your tires is actually the only thing keeping this bridge from tearing itself in half."
+    },
+    {
+      "start": 5.5,
+      "end": 16.0,
+      "layout": "diagram_focus",
+      "camera": "push_in",
+      "icon": "flame",
+      "lottie": "thermometer",
+      "sfxId": "whoosh-fast-medium",
+      "accentColor": "#F59E0B",
+      "secondaryColor": "#EF4444",
+      "kicker": "THERMAL EXPANSION",
+      "headline": "Steel Grows In The Sun",
+      "bullets": [
+        "Atoms vibrate faster as heat rises",
+        "A 1 km steel deck stretches 30+ cm"
+      ],
+      "voiceover": "Steel feels rock solid, yet every sunny afternoon the molecules vibrate faster and push apart, making a long bridge deck physically grow."
+    },
+    {
+      "start": 16.0,
+      "end": 26.5,
+      "layout": "stat_callout",
+      "camera": "orbit_tilt",
+      "icon": "zap",
+      "lottie": "zap",
+      "sfxId": "pop-large-in",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#22D3EE",
+      "kicker": "UNSTOPPABLE FORCE",
+      "stat": "30+ CM",
+      "headline": "Daily Length Swing",
+      "bullets": ["Locked concrete would buckle upward"],
+      "voiceover": "Between a freezing night and a hot afternoon, a major span can change length by over thirty centimeters with enough force to shatter concrete."
+    },
+    {
+      "start": 26.5,
+      "end": 39.0,
+      "layout": "split_compare",
+      "camera": "pan_drift",
+      "icon": "cog",
+      "lottie": "settings",
+      "sfxId": "whoosh-fast-soft",
+      "accentColor": "#A855F7",
+      "secondaryColor": "#38BDF8",
+      "kicker": "EXPANSION JOINTS",
+      "headline": "Interlocking Steel Teeth",
+      "bullets": [
+        "Summer: teeth slide tight together",
+        "Winter: teeth pull safely apart"
+      ],
+      "voiceover": "So engineers slice the roadway and lock the halves together with giant steel finger joints that slide inward in summer and open in winter."
+    },
+    {
+      "start": 39.0,
+      "end": 51.0,
+      "layout": "payoff_burst",
+      "camera": "push_in",
+      "icon": "compass",
+      "lottie": "explore",
+      "sfxId": "shimmer-long-soft",
+      "accentColor": "#10B981",
+      "secondaryColor": "#38BDF8",
+      "kicker": "THE PAYOFF",
+      "headline": "Bridges Actually Breathe",
+      "bullets": [
+        "Rollers underneath let spans glide",
+        "Zero cracked girders during heatwaves"
+      ],
+      "voiceover": "Beneath the deck, massive steel rollers let the entire bridge glide smoothly instead of snapping—meaning the whole structure breathes with the weather."
+    },
+    {
+      "start": 51.0,
+      "end": 60.0,
+      "layout": "loop_question",
+      "camera": "pull_back",
+      "icon": "message-circle",
+      "lottie": "infinity",
+      "sfxId": "notification-attention-clear",
+      "accentColor": "#38BDF8",
+      "secondaryColor": "#F59E0B",
+      "kicker": "COMMENT BELOW",
+      "headline": "Spot Those Teeth Next Drive?",
+      "bullets": [
+        "Like & Subscribe @Lessplained",
+        "Drop your favorite engineering mystery"
+      ],
+      "voiceover": "Have you ever spotted those steel teeth on a bridge? Tell us below, hit subscribe, and remember why..."
+    }
+  ]
+}

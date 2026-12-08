@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lessplained Episode Spec",
+  "type": "object",
+  "required": ["id", "slug", "niche", "title", "voice", "bgmFile", "durationSec", "scenes"],
+  "properties": {
+    "id": { "type": "string", "example": "ep01" },
+    "slug": { "type": "string", "example": "why-bridges-have-steel-gaps" },
+    "niche": {
+      "type": "string",
+      "enum": [
+        "Everyday Science & Physics",
+        "Hidden Engineering",
+        "Weird Tech & History",
+        "Human Body & Psychology"
+      ]
+    },
+    "title": { "type": "string" },
+    "voice": { "type": "string", "default": "am_michael" },
+    "bgmFile": {
+      "type": "string",
+      "enum": [
+        "curious_science.mp3",
+        "hidden_tech.mp3",
+        "weird_history.mp3",
+        "human_mind.mp3"
+      ]
+    },
+    "voiceoverAudio": { "type": ["string", "null"], "description": "Optional relative path under assets/ once Kokoro synthesizes voiceover." },
+    "durationSec": { "type": "number", "minimum": 15, "maximum": 90 },
+    "commentQuestion": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "layout", "camera", "icon", "kicker", "headline", "voiceover"],
+        "properties": {
+          "start": { "type": "number" },
+          "end": { "type": "number" },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "hook_reveal",
+              "diagram_focus",
+              "split_compare",
+              "stat_callout",
+              "timeline_step",
+              "payoff_burst",
+              "loop_question"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": ["push_in", "pull_back", "pan_drift", "orbit_tilt", "zoom_snap"]
+          },
+          "icon": { "type": "string" },
+          "lottie": { "type": ["string", "null"] },
+          "svgAsset": { "type": ["string", "null"], "description": "Optional relative path under assets/science-svgs/ (498 CC0/MIT science & anatomy SVGs)" },
+          "sfxId": { "type": ["string", "null"], "description": "Exact id from assets/sfx/sounds.json" },
+          "accentColor": { "type": "string" },
+          "secondaryColor": { "type": "string" },
+          "kicker": { "type": "string" },
+          "headline": { "type": "string" },
+          "stat": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } },
+          "voiceover": { "type": "string" }
+        }
+      }
+    }
+  }
+}
