@@ -107,9 +107,9 @@ export const HeroVisual: React.FC<HeroVisualProps> = ({
       });
   }, [lottie]);
 
-  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 120 } });
-  const floatY = Math.sin((frame / fps) * 2.4) * 10;
-  const orbitDeg = (frame / fps) * 24;
+  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 200 } });
+  const floatY = Math.sin((frame / fps) * 3.4) * 12;
+  const orbitDeg = (frame / fps) * 46;
   const IconComp = ICON_MAP[icon] ?? Atom;
 
   return (

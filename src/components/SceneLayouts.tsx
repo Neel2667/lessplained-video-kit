@@ -32,13 +32,14 @@ const GlassCards: React.FC<{
       }}
     >
       {bullets.map((text, idx) => {
-        const delay = Math.round((0.16 + idx * 0.14) * fps);
+        const delay = Math.round((0.05 + idx * 0.08) * fps);
         const prog = spring({
           frame: Math.max(0, frame - delay),
           fps,
-          config: { damping: 14, stiffness: 120 },
+          config: { damping: 15, stiffness: 240 },
         });
-        const y = interpolate(prog, [0, 1], [34, 0]);
+        const y = interpolate(prog, [0, 1], [46, 0]);
+        const sc = interpolate(prog, [0, 1], [0.88, 1]);
         return (
           <div
             key={idx}
@@ -55,8 +56,8 @@ const GlassCards: React.FC<{
               display: "flex",
               alignItems: "center",
               gap: 20,
-              opacity: prog,
-              transform: `translateY(${y.toFixed(1)}px)`,
+              opacity: Math.min(1, prog * 1.6),
+              transform: `translateY(${y.toFixed(1)}px) scale(${sc.toFixed(3)})`,
               fontFamily: "Inter, -apple-system, sans-serif",
             }}
           >
@@ -85,12 +86,14 @@ const GlassCards: React.FC<{
   );
 };
 
-const SceneHeader: React.FC<{ kicker: string; headline: string; accentColor: string }> = ({
+const KickerLine: React.FC<{ kicker: string; accentColor: string }> = ({
   kicker,
-  headline,
   accentColor,
-}) => (
-  <>
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const prog = spring({ frame, fps, config: { damping: 16, stiffness: 300 } });
+  return (
     <div
       style={{
         fontSize: 26,
@@ -101,13 +104,26 @@ const SceneHeader: React.FC<{ kicker: string; headline: string; accentColor: str
         marginBottom: 22,
         textAlign: "center",
         fontFamily: "Inter, -apple-system, sans-serif",
+        opacity: prog,
+        transform: `translateY(${((1 - prog) * -30).toFixed(1)}px)`,
       }}
     >
       {kicker}
     </div>
+  );
+};
+
+const SlamHeadline: React.FC<{ headline: string; size?: number }> = ({
+  headline,
+  size = 70,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const words = headline.split(/\s+/);
+  return (
     <h1
       style={{
-        fontSize: 70,
+        fontSize: size,
         lineHeight: 1.08,
         fontWeight: 900,
         letterSpacing: "-0.025em",
@@ -117,10 +133,47 @@ const SceneHeader: React.FC<{ kicker: string; headline: string; accentColor: str
         textShadow: "0 12px 40px rgba(0,0,0,0.55)",
         maxWidth: 900,
         fontFamily: "Inter, -apple-system, sans-serif",
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        gap: "0 18px",
       }}
     >
-      {headline}
+      {words.map((w, i) => {
+        const delay = Math.round((0.04 + i * 0.05) * fps);
+        const p = spring({
+          frame: Math.max(0, frame - delay),
+          fps,
+          config: { damping: 13, stiffness: 260 },
+        });
+        return (
+          <span
+            key={`${w}-${i}`}
+            style={{
+              display: "inline-block",
+              opacity: p,
+              transform: `translateY(${((1 - p) * 56).toFixed(1)}px) scale(${(
+                0.85 +
+                0.15 * p
+              ).toFixed(3)})`,
+            }}
+          >
+            {w}
+          </span>
+        );
+      })}
     </h1>
+  );
+};
+
+const SceneHeader: React.FC<{ kicker: string; headline: string; accentColor: string }> = ({
+  kicker,
+  headline,
+  accentColor,
+}) => (
+  <>
+    <KickerLine kicker={kicker} accentColor={accentColor} />
+    <SlamHeadline headline={headline} />
   </>
 );
 
@@ -163,22 +216,14 @@ export const CompareScene: React.FC<SceneProps> = ({ scene }) => {
 export const StatScene: React.FC<SceneProps> = ({ scene }) => {
   const c1 = scene.accentColor ?? theme.palette.accentPrimary;
   const c2 = scene.secondaryColor ?? theme.palette.accentSecondary;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const statPop = spring({ frame, fps, config: { damping: 11, stiffness: 210 } });
+  const pulse = 1 + Math.sin((frame / fps) * 5.2) * 0.03;
   return (
     <>
       <HeroVisual icon={scene.icon} lottie={scene.lottie} svgAsset={scene.svgAsset} accentColor={c1} secondaryColor={c2} />
-      <div
-        style={{
-          fontSize: 26,
-          fontWeight: 800,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          color: c1,
-          marginBottom: 16,
-          fontFamily: "Inter, -apple-system, sans-serif",
-        }}
-      >
-        {scene.kicker}
-      </div>
+      <KickerLine kicker={scene.kicker} accentColor={c1} />
       {scene.stat ? (
         <div
           style={{
@@ -192,23 +237,14 @@ export const StatScene: React.FC<SceneProps> = ({ scene }) => {
             marginBottom: 20,
             textAlign: "center",
             fontFamily: "Inter, -apple-system, sans-serif",
+            opacity: Math.min(1, statPop * 1.4),
+            transform: `scale(${((0.55 + 0.45 * statPop) * pulse).toFixed(3)})`,
           }}
         >
           {scene.stat}
         </div>
       ) : null}
-      <h1
-        style={{
-          fontSize: 64,
-          fontWeight: 900,
-          textAlign: "center",
-          margin: "0 0 32px 0",
-          color: theme.palette.textPrimary,
-          fontFamily: "Inter, -apple-system, sans-serif",
-        }}
-      >
-        {scene.headline}
-      </h1>
+      <SlamHeadline headline={scene.headline} size={64} />
       <GlassCards bullets={scene.bullets ?? []} accentColor={c1} secondaryColor={c2} />
     </>
   );
@@ -229,6 +265,9 @@ export const PayoffScene: React.FC<SceneProps> = ({ scene }) => {
 export const LoopOutro: React.FC<SceneProps> = ({ scene }) => {
   const c1 = scene.accentColor ?? theme.palette.accentPrimary;
   const c2 = scene.secondaryColor ?? theme.palette.accentWarm;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const icons = [ThumbsUp, MessageCircle, Share2, Heart];
   return (
     <>
       <HeroVisual icon={scene.icon} lottie={scene.lottie} svgAsset={scene.svgAsset} accentColor={c1} secondaryColor={c2} />
@@ -240,13 +279,32 @@ export const LoopOutro: React.FC<SceneProps> = ({ scene }) => {
           gap: 32,
           marginTop: 34,
           color: c1,
-          opacity: 0.9,
         }}
       >
-        <ThumbsUp size={42} />
-        <MessageCircle size={42} />
-        <Share2 size={42} />
-        <Heart size={42} color={theme.palette.accentWarm} />
+        {icons.map((Icon, i) => {
+          const p = spring({
+            frame: Math.max(0, frame - Math.round((0.35 + i * 0.07) * fps)),
+            fps,
+            config: { damping: 12, stiffness: 260 },
+          });
+          return (
+            <div
+              key={i}
+              style={{
+                opacity: Math.min(1, p * 1.5),
+                transform: `translateY(${((1 - p) * 34).toFixed(1)}px) scale(${(
+                  0.7 +
+                  0.3 * p
+                ).toFixed(3)})`,
+              }}
+            >
+              <Icon
+                size={42}
+                color={i === 3 ? theme.palette.accentWarm : undefined}
+              />
+            </div>
+          );
+        })}
       </div>
     </>
   );

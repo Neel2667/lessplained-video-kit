@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import theme from "../../THEME.json";
 import type { SceneSpec } from "../types";
 
@@ -32,6 +32,24 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ scene }) => {
   const chunkStart = Math.floor(activeIdx / windowSize) * windowSize;
   const chunk = words.slice(chunkStart, chunkStart + windowSize);
 
+  const hasTimings =
+    !!scene.wordTimings && scene.wordTimings.length === words.length;
+  const wordStartSec = (idx: number) =>
+    hasTimings && scene.wordTimings
+      ? scene.wordTimings[Math.min(idx, scene.wordTimings.length - 1)].start
+      : scene.start + (idx / Math.max(1, words.length)) * dur;
+
+  const activePop = spring({
+    frame: Math.max(0, frame - wordStartSec(activeIdx) * fps),
+    fps,
+    config: { damping: 12, stiffness: 340 },
+  });
+  const chipPop = spring({
+    frame: Math.max(0, frame - wordStartSec(chunkStart) * fps),
+    fps,
+    config: { damping: 15, stiffness: 320 },
+  });
+
   return (
     <div
       style={{
@@ -57,12 +75,18 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ scene }) => {
           border: "1.5px solid rgba(148, 163, 184, 0.24)",
           boxShadow: "0 20px 50px rgba(0, 0, 0, 0.55)",
           fontFamily: "Inter, -apple-system, sans-serif",
+          transform: `translateY(${((1 - chipPop) * -12).toFixed(1)}px) scale(${(
+            1 +
+            0.05 * (1 - chipPop)
+          ).toFixed(4)})`,
         }}
       >
         {chunk.map((word, offset) => {
           const globalIdx = chunkStart + offset;
           const isActive = globalIdx === activeIdx;
           const isSpoken = globalIdx < activeIdx;
+          const popScale = isActive ? 1 + 0.14 * activePop : 1;
+          const popY = isActive ? (1 - activePop) * 12 : 0;
 
           return (
             <span
@@ -76,7 +100,10 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({ scene }) => {
                   : isSpoken
                   ? theme.palette.textPrimary
                   : "rgba(248, 250, 252, 0.6)",
-                transform: isActive ? "scale(1.1)" : "scale(1)",
+                display: "inline-block",
+                transform: `translateY(${popY.toFixed(1)}px) scale(${popScale.toFixed(
+                  3
+                )})`,
                 textShadow: isActive ? "0 0 24px rgba(245, 158, 11, 0.55)" : "none",
               }}
             >

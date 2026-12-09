@@ -89,6 +89,30 @@ export const LessplainedVideo: React.FC<EpisodeSpec> = (episode) => {
 
       <MidrollSubscribePill />
       {activeScene ? <KineticCaptions scene={activeScene} /> : null}
+
+      {/* Hard-cut accent flash on every scene change */}
+      {scenes.map((scene, idx) => {
+        if (idx === 0) return null;
+        const startFrame = Math.round(scene.start * fps);
+        const local = frame - startFrame;
+        const flashFrames = Math.round(0.13 * fps);
+        if (local < 0 || local >= flashFrames) return null;
+        const p = local / flashFrames;
+        return (
+          <AbsoluteFill
+            key={`flash-${idx}`}
+            style={{
+              background: `linear-gradient(135deg, ${
+                scene.accentColor ?? theme.palette.accentPrimary
+              }, ${scene.secondaryColor ?? theme.palette.accentSecondary})`,
+              opacity: (1 - p) * (1 - p) * 0.45,
+              mixBlendMode: "screen",
+              zIndex: 55,
+              pointerEvents: "none",
+            }}
+          />
+        );
+      })}
     </AbsoluteFill>
   );
 };

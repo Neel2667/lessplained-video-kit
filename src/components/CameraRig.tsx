@@ -29,30 +29,39 @@ export const CameraRig: React.FC<CameraRigProps> = ({
   let ry = 0;
 
   if (preset === "push_in") {
-    scale = interpolate(progress, [0, 1], [0.96, 1.07], {
+    scale = interpolate(progress, [0, 1], [0.93, 1.1], {
       easing: Easing.inOut(Easing.sin),
     });
-    ty = interpolate(progress, [0, 1], [18, -14]);
+    ty = interpolate(progress, [0, 1], [28, -22]);
   } else if (preset === "pull_back") {
-    scale = interpolate(progress, [0, 1], [1.08, 0.97], {
+    scale = interpolate(progress, [0, 1], [1.1, 0.94], {
       easing: Easing.inOut(Easing.sin),
     });
-    ty = interpolate(progress, [0, 1], [-14, 12]);
+    ty = interpolate(progress, [0, 1], [-20, 18]);
   } else if (preset === "pan_drift") {
-    scale = 1.03;
-    tx = Math.sin(progress * Math.PI) * 24 - 12;
-    ty = Math.cos(progress * Math.PI) * 14;
+    scale = 1.05;
+    tx = Math.sin(progress * Math.PI) * 40 - 20;
+    ty = Math.cos(progress * Math.PI) * 20;
   } else if (preset === "orbit_tilt") {
-    scale = interpolate(progress, [0, 1], [0.98, 1.05]);
-    rx = Math.sin(progress * Math.PI) * 3.5;
-    ry = Math.cos(progress * Math.PI) * -4.0;
+    scale = interpolate(progress, [0, 1], [0.96, 1.08]);
+    rx = Math.sin(progress * Math.PI) * 5.5;
+    ry = Math.cos(progress * Math.PI) * -6.5;
   } else if (preset === "zoom_snap") {
     scale =
       progress < 0.14
-        ? interpolate(progress / 0.14, [0, 1], [1.16, 1.0], {
+        ? interpolate(progress / 0.14, [0, 1], [1.28, 1.0], {
             easing: Easing.out(Easing.cubic),
           })
-        : interpolate((progress - 0.14) / 0.86, [0, 1], [1.0, 1.05]);
+        : interpolate((progress - 0.14) / 0.86, [0, 1], [1.0, 1.07]);
+  }
+
+  // Hard-cut punch: every scene opens +7% and snaps back in 0.18s
+  const punchFrames = Math.max(2, Math.round(0.18 * fps));
+  if (frame < punchFrames) {
+    const punch = interpolate(frame, [0, punchFrames], [0.07, 0], {
+      easing: Easing.out(Easing.cubic),
+    });
+    scale = scale * (1 + punch);
   }
 
   // Seamless loop tail easing back to neutral over last 0.5s
@@ -67,12 +76,12 @@ export const CameraRig: React.FC<CameraRigProps> = ({
     ry *= loopFade;
   }
 
-  const enterOpacity = interpolate(frame, [0, Math.round(0.22 * fps)], [0, 1], {
+  const enterOpacity = interpolate(frame, [0, Math.round(0.1 * fps)], [0, 1], {
     extrapolateRight: "clamp",
   });
   const exitOpacity = interpolate(
     frame,
-    [Math.max(1, dur - Math.round(0.18 * fps)), dur],
+    [Math.max(1, dur - Math.round(0.12 * fps)), dur],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
